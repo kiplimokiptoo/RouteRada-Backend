@@ -1,0 +1,9 @@
+Django>=5.1,<5.2
+sphinx
+psycopg2-binary
+# rest framework packages
+
+djangorestframework
+
+djangorestframework-simplejwt
+django-cors-headers
