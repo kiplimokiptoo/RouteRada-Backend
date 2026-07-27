@@ -1,11 +1,10 @@
 # RouteRada
 
-A junior-friendly full-stack app for reporting road crowd conditions.
+A junior-friendly backend service for reporting road crowd conditions.
 
 ## Structure
 - backend/ contains the Django REST API
-- frontend/ contains a small Vite + React UI
-- docker-compose.yml runs the app locally
+- docker-compose.yml runs the API locally with PostgreSQL
 
 ## Backend setup
 ```bash
@@ -15,13 +14,6 @@ source .venv/bin/activate
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
-```
-
-## Frontend setup
-```bash
-cd frontend
-npm install
-npm run dev
 ```
 
 ## Docker

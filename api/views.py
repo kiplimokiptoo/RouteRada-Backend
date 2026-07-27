@@ -15,6 +15,13 @@ class RouteViewSet(viewsets.ModelViewSet):
     serializer_class = RouteSerializer
     permission_classes = [permissions.IsAuthenticatedOrReadOnly]
 
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        location = self.request.query_params.get('location')
+        if location:
+            queryset = queryset.filter(location__icontains=location)
+        return queryset
+
 
 class StopViewSet(viewsets.ModelViewSet):
     queryset = Stop.objects.all()
@@ -26,6 +33,16 @@ class CrowdReportViewSet(viewsets.ModelViewSet):
     queryset = CrowdReport.objects.all().order_by('-created_at')
     serializer_class = CrowdReportSerializer
     permission_classes = [permissions.IsAuthenticatedOrReadOnly]
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        route_id = self.request.query_params.get('route')
+        location = self.request.query_params.get('location')
+        if route_id:
+            queryset = queryset.filter(route_id=route_id)
+        if location:
+            queryset = queryset.filter(route__location__icontains=location)
+        return queryset
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)

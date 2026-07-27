@@ -6,6 +6,7 @@ class Route(models.Model):
     name = models.CharField(max_length=120)
     origin = models.CharField(max_length=120)
     destination = models.CharField(max_length=120)
+    location = models.CharField(max_length=120, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

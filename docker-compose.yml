@@ -21,11 +21,3 @@ services:
     environment:
       DATABASE_URL: postgres://routerada:routerada@db:5432/routerada
 
-  frontend:
-    build:
-      context: ./frontend
-    command: npm run dev -- --host 0.0.0.0
-    volumes:
-      - ./frontend:/app
-    ports:
-      - "3000:3000"
