@@ -1,13 +1,26 @@
-from rest_framework import permissions, viewsets
+from rest_framework import permissions, status, viewsets
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from .models import Comment, CrowdReport, FavoriteRoute, Route, Stop
 from .serializers import (
     CommentSerializer,
     CrowdReportSerializer,
     FavoriteRouteSerializer,
+    RegisterSerializer,
     RouteSerializer,
     StopSerializer,
 )
+
+
+class RegisterView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request):
+        serializer = RegisterSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
 
 
 class RouteViewSet(viewsets.ModelViewSet):
